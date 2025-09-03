@@ -18,7 +18,7 @@ protected $token;
             return redirect('/login');
         }
         $allTaskList = $this->RNFIApi('GET','/tasks');
-       return view('Tasks.taskList',['tasks' => $allTaskList]);
+       return view('Tasks.taskList',['tasks' => $allTaskList['tasks'] ?? []]);
     }
 
      function create(){

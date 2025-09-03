@@ -7,7 +7,7 @@ abstract class Controller
 protected function RNFIApi($method, $route, $body = [])
 {
     $request_type = strtoupper($method);
-    $url = rtrim('http://127.0.0.1:8001/api', '/') . '/' . ltrim($route, '/');
+    $url = rtrim(env('RNFI_API', 'http://127.0.0.1:8001/api/'), '/') . '/' . ltrim($route, '/');
     $data = session('data');
     $header = [
         "Content-Type: application/json"
